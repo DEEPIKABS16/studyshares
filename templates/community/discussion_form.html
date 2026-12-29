@@ -1,0 +1,85 @@
+{% extends 'base.html' %}
+{% block title %}Start a Discussion — StudyShare{% endblock %}
+
+{% block content %}
+<div class="ss-container py-4 pb-5">
+  <div class="ss-upload-shell">
+    <nav class="ss-breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="ss-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+      <a href="{% url 'discussion_list' %}">Discussions</a>
+      <span class="ss-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+      <span style="color: var(--ss-text); font-weight: 500;">New Discussion</span>
+    </nav>
+
+    <div class="mb-4">
+      <span class="ss-eyebrow">
+        <i class="bi bi-pencil-square"></i>
+        Academic Q&amp;A
+      </span>
+      <h1 class="ss-page-title">Start a Discussion</h1>
+      <p class="ss-page-subtitle">Ask a question, share a concept breakdown, or kick off an exam prep thread with fellow students.</p>
+    </div>
+
+    <div class="ss-card ss-upload-card">
+      {% if form.non_field_errors %}
+        <div class="ss-alert ss-alert-error mb-4" role="alert">
+          <i class="bi bi-exclamation-circle-fill"></i>
+          <div>{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+
+      <form method="post" data-ss-loading-form novalidate>
+        {% csrf_token %}
+
+        <div class="ss-form-group">
+          <label for="{{ form.title.id_for_label }}" class="ss-label">Discussion title <span style="color: var(--ss-danger-text);">*</span></label>
+          <input
+            type="text"
+            name="{{ form.title.html_name }}"
+            id="{{ form.title.id_for_label }}"
+            value="{{ form.title.value|default:'' }}"
+            class="ss-control"
+            placeholder="e.g., How does Dijkstra's algorithm handle negative weights?"
+            maxlength="200"
+            autofocus
+            required
+          >
+          {% if form.title.errors %}
+            <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.title.errors }}</div>
+          {% endif %}
+          <div class="ss-field-help">Keep your title specific so classmates can spot the topic quickly.</div>
+        </div>
+
+        <div class="ss-form-group">
+          <label for="{{ form.body.id_for_label }}" class="ss-label">Details &amp; question <span style="color: var(--ss-danger-text);">*</span></label>
+          <textarea
+            name="{{ form.body.html_name }}"
+            id="{{ form.body.id_for_label }}"
+            class="ss-textarea"
+            rows="6"
+            placeholder="Include relevant context, subject details, or what you've already tried..."
+            required
+          >{{ form.body.value|default:'' }}</textarea>
+          {% if form.body.errors %}
+            <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.body.errors }}</div>
+          {% endif %}
+        </div>
+
+        <hr class="ss-divider">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <a href="{% url 'discussion_list' %}" class="ss-btn ss-btn-ghost">
+            <i class="bi bi-arrow-left"></i>
+            <span>Back to discussions</span>
+          </a>
+          <button type="submit" class="ss-btn ss-btn-primary ss-btn-lg" data-loading-text="Publishing...">
+            <i class="bi bi-send"></i>
+            <span>Publish Discussion</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

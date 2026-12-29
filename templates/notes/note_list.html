@@ -1,0 +1,122 @@
+{% extends 'base.html' %}
+{% block title %}Explore Notes — StudyShare{% endblock %}
+
+{% block content %}
+<div class="ss-container pb-4">
+  <div class="ss-page-header">
+    <div>
+      <span class="ss-eyebrow">
+        <i class="bi bi-collection"></i>
+        Notes Library
+      </span>
+      <h1 class="ss-page-title">Explore Notes</h1>
+      <p class="ss-page-subtitle">Search and filter approved student-shared PDF notes by topic, department, and semester.</p>
+    </div>
+    <a href="{% url 'upload_note' %}" class="ss-btn ss-btn-primary">
+      <i class="bi bi-cloud-arrow-up"></i>
+      <span>Upload Notes</span>
+    </a>
+  </div>
+
+  <!-- Search & Filters Toolbar -->
+  <form method="get" class="ss-filter-bar" role="search" aria-label="Filter study notes">
+    <div class="row g-2 align-items-center">
+      <div class="col-12 col-lg-5">
+        <label for="id_q" class="visually-hidden">Search notes</label>
+        <div class="ss-input-icon-wrap">
+          <i class="bi bi-search" aria-hidden="true"></i>
+          <input id="id_q" class="ss-control" type="search" name="q" value="{{ q }}" placeholder="Search title, subject, or topic...">
+        </div>
+      </div>
+
+      <div class="col-6 col-lg-3">
+        <label for="id_department" class="visually-hidden">Department</label>
+        <select id="id_department" class="ss-select" name="department">
+          <option value="">All departments</option>
+          <option value="CSE" {% if department == "CSE" %}selected{% endif %}>Computer Science</option>
+          <option value="IT" {% if department == "IT" %}selected{% endif %}>Information Technology</option>
+          <option value="ECE" {% if department == "ECE" %}selected{% endif %}>Electronics</option>
+          <option value="EEE" {% if department == "EEE" %}selected{% endif %}>Electrical</option>
+          <option value="MECH" {% if department == "MECH" %}selected{% endif %}>Mechanical</option>
+          <option value="CIVIL" {% if department == "CIVIL" %}selected{% endif %}>Civil</option>
+          <option value="OTHER" {% if department == "OTHER" %}selected{% endif %}>Other</option>
+        </select>
+      </div>
+
+      <div class="col-6 col-lg-2">
+        <label for="id_semester" class="visually-hidden">Semester</label>
+        <input id="id_semester" class="ss-control ss-tabular" type="number" min="1" max="12" name="semester" value="{{ semester }}" placeholder="Semester (1–12)">
+      </div>
+
+      <div class="col-12 col-lg-2 d-flex gap-2">
+        <button type="submit" class="ss-btn ss-btn-primary w-100">
+          <i class="bi bi-funnel"></i>
+          <span>Search</span>
+        </button>
+      </div>
+    </div>
+
+    {% if q or department or semester %}
+      <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mt-3 pt-3" style="border-top: 1px solid var(--ss-border);">
+        <div class="d-flex flex-wrap align-items-center gap-2">
+          <span class="small ss-subtle fw-semibold">Active filters:</span>
+          {% if q %}
+            <span class="ss-active-chip"><i class="bi bi-search"></i> "{{ q }}"</span>
+          {% endif %}
+          {% if department %}
+            <span class="ss-active-chip"><i class="bi bi-building"></i> {{ department }}</span>
+          {% endif %}
+          {% if semester %}
+            <span class="ss-active-chip ss-tabular"><i class="bi bi-layers"></i> Semester {{ semester }}</span>
+          {% endif %}
+        </div>
+        <a href="{% url 'note_list' %}" class="ss-btn ss-btn-ghost ss-btn-sm">
+          <i class="bi bi-x-circle"></i>
+          <span>Clear filters</span>
+        </a>
+      </div>
+    {% endif %}
+  </form>
+
+  <!-- Results Summary -->
+  {% with total=notes|length %}
+  <div class="ss-results-bar">
+    <span class="ss-tabular">
+      Showing <strong style="color: var(--ss-text);">{{ total }}</strong> note{{ total|pluralize }}
+      {% if q or department or semester %}matching your filters{% endif %}
+    </span>
+  </div>
+  {% endwith %}
+
+  <!-- Notes Grid -->
+  {% if notes %}
+    <div class="row g-4">
+      {% for note in notes %}
+        <div class="col-md-6 col-lg-4">
+          {% include 'includes/note_card.html' with note=note cta_label="View Details" %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="ss-empty-state">
+      <div class="ss-empty-icon">
+        <i class="bi bi-search"></i>
+      </div>
+      <h3>No matching notes found</h3>
+      {% if q or department or semester %}
+        <p>Try adjusting your search keywords, switching departments, or clearing the semester filter to browse all shared notes.</p>
+        <a href="{% url 'note_list' %}" class="ss-btn ss-btn-primary">
+          <i class="bi bi-arrow-counterclockwise"></i>
+          <span>Clear all filters</span>
+        </a>
+      {% else %}
+        <p>The library is empty right now. Share your first PDF study note to help fellow students get started.</p>
+        <a href="{% url 'upload_note' %}" class="ss-btn ss-btn-primary">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <span>Upload First Note</span>
+        </a>
+      {% endif %}
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

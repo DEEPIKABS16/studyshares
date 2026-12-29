@@ -1,0 +1,54 @@
+<article class="ss-card ss-card-hover ss-note-card">
+  <div class="ss-note-card-top">
+    <div class="ss-icon-box-pdf" aria-hidden="true">
+      <i class="bi bi-file-earmark-pdf-fill"></i>
+    </div>
+    <div class="d-flex flex-wrap gap-1 justify-content-end">
+      <span class="ss-badge ss-dept-{{ note.department }}">{{ note.get_department_display }}</span>
+      <span class="ss-badge ss-badge-neutral ss-tabular">Sem {{ note.semester }}</span>
+    </div>
+  </div>
+
+  <h3 class="ss-note-card-title">
+    <a href="{% url 'note_detail' note.pk %}">{{ note.title }}</a>
+  </h3>
+
+  <div class="ss-note-card-subject">
+    <i class="bi bi-book" aria-hidden="true"></i>
+    <span class="text-truncate">{{ note.subject }}</span>
+  </div>
+
+  {% if note.description %}
+    <p class="ss-note-card-desc">{{ note.description }}</p>
+  {% endif %}
+
+  <div class="ss-note-card-meta ss-tabular">
+    <span title="Upload date">
+      <i class="bi bi-calendar3" aria-hidden="true"></i>
+      {{ note.created_at|date:"d M Y" }}
+    </span>
+    <span title="Downloads">
+      <i class="bi bi-download" aria-hidden="true"></i>
+      {{ note.downloads }}
+    </span>
+    {% with review_total=note.reviews.count %}
+      {% if review_total > 0 %}
+        <span title="Student reviews">
+          <i class="bi bi-chat-left-text" aria-hidden="true"></i>
+          {{ review_total }} review{{ review_total|pluralize }}
+        </span>
+      {% endif %}
+    {% endwith %}
+  </div>
+
+  <div class="ss-note-card-footer">
+    <div class="ss-uploader-mini" title="Uploaded by {{ note.uploaded_by.username }}">
+      <span class="ss-avatar ss-avatar-sm ss-avatar-soft">{{ note.uploaded_by.username|slice:":1" }}</span>
+      <span class="ss-truncate">{{ note.uploaded_by.username }}</span>
+    </div>
+    <a href="{% url 'note_detail' note.pk %}" class="ss-btn ss-btn-secondary ss-btn-sm">
+      <span>{% if cta_label %}{{ cta_label }}{% else %}View Details{% endif %}</span>
+      <i class="bi bi-arrow-right"></i>
+    </a>
+  </div>
+</article>

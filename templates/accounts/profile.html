@@ -1,0 +1,236 @@
+{% extends 'base.html' %}
+{% block title %}My Profile — StudyShare{% endblock %}
+
+{% block content %}
+<div class="ss-container py-4 pb-5">
+  <!-- Profile Hero Card -->
+  <section class="ss-card overflow-hidden mb-4">
+    <div class="ss-profile-banner"></div>
+    <div class="ss-profile-body">
+      <div class="ss-profile-avatar-row">
+        <div class="d-flex flex-wrap align-items-end gap-3">
+          <div class="ss-avatar ss-avatar-lg">
+            {% if user.first_name %}{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}{% else %}{{ user.username|slice:":2" }}{% endif %}
+          </div>
+          <div class="pb-1">
+            <div class="d-flex flex-wrap align-items-center gap-2">
+              <h1 class="h3 fw-bold mb-0">{{ user.get_full_name|default:user.username }}</h1>
+              <span class="ss-badge ss-badge-primary">{{ user.get_role_display }}</span>
+            </div>
+            <p class="ss-muted small mb-0 mt-1">
+              @{{ user.username }}
+              {% if user.department %} · {{ user.department }}{% endif %}
+              {% if user.semester %} · Semester {{ user.semester }}{% endif %}
+            </p>
+          </div>
+        </div>
+
+        <div class="d-flex flex-wrap gap-2">
+          <a href="{% url 'upload_note' %}" class="ss-btn ss-btn-primary ss-btn-sm">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <span>Upload Notes</span>
+          </a>
+          <a href="{% url 'create_discussion' %}" class="ss-btn ss-btn-outline ss-btn-sm">
+            <i class="bi bi-chat-square-text"></i>
+            <span>Ask Question</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Profile Details Strip -->
+      <div class="row g-3 pt-2" style="border-top: 1px solid var(--ss-border);">
+        <div class="col-sm-6 col-lg-3">
+          <div class="small ss-subtle fw-semibold mb-1"><i class="bi bi-person me-1"></i>Username</div>
+          <div class="fw-semibold" style="color: var(--ss-text);">{{ user.username }}</div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="small ss-subtle fw-semibold mb-1"><i class="bi bi-envelope me-1"></i>Email</div>
+          <div class="fw-semibold text-truncate" style="color: var(--ss-text);">{{ user.email|default:"Not set" }}</div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="small ss-subtle fw-semibold mb-1"><i class="bi bi-building me-1"></i>Department</div>
+          <div class="fw-semibold" style="color: var(--ss-text);">{{ user.department|default:"Not set" }}</div>
+        </div>
+        <div class="col-sm-6 col-lg-3">
+          <div class="small ss-subtle fw-semibold mb-1"><i class="bi bi-layers me-1"></i>Semester</div>
+          <div class="fw-semibold ss-tabular" style="color: var(--ss-text);">
+            {% if user.semester %}Semester {{ user.semester }}{% else %}Not set{% endif %}
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Summary Stats (Real Django Reverse Relations) -->
+  {% with uploaded=user.uploaded_notes.all saved=user.bookmark_set.all discussions=user.discussion_set.all comments=user.comment_set.all reviews=user.review_set.all %}
+  <div class="row g-3 mb-4">
+    <div class="col-6 col-lg-3">
+      <div class="ss-card ss-stat-card">
+        <div class="ss-icon-box mb-0" style="width: 44px; height: 44px; font-size: 1.15rem;">
+          <i class="bi bi-file-earmark-pdf"></i>
+        </div>
+        <div>
+          <div class="ss-stat-value ss-tabular">{{ uploaded|length }}</div>
+          <div class="ss-stat-label">Uploaded notes</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="ss-card ss-stat-card">
+        <div class="ss-icon-box mb-0" style="width: 44px; height: 44px; font-size: 1.15rem;">
+          <i class="bi bi-bookmark-fill"></i>
+        </div>
+        <div>
+          <div class="ss-stat-value ss-tabular">{{ saved|length }}</div>
+          <div class="ss-stat-label">Saved notes</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="ss-card ss-stat-card">
+        <div class="ss-icon-box mb-0" style="width: 44px; height: 44px; font-size: 1.15rem;">
+          <i class="bi bi-star-fill"></i>
+        </div>
+        <div>
+          <div class="ss-stat-value ss-tabular">{{ reviews|length }}</div>
+          <div class="ss-stat-label">Reviews written</div>
+        </div>
+      </div>
+    </div>
+    <div class="col-6 col-lg-3">
+      <div class="ss-card ss-stat-card">
+        <div class="ss-icon-box mb-0" style="width: 44px; height: 44px; font-size: 1.15rem;">
+          <i class="bi bi-chat-square-text-fill"></i>
+        </div>
+        <div>
+          <div class="ss-stat-value ss-tabular">{{ discussions|length }}</div>
+          <div class="ss-stat-label">Discussions</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tabbed Content Switcher -->
+  <div class="ss-tabs" role="tablist" aria-label="Profile sections">
+    <button type="button" class="ss-tab-btn is-active" data-ss-tab="tab-uploaded" role="tab" aria-selected="true" aria-controls="tab-uploaded">
+      <i class="bi bi-cloud-upload"></i>
+      <span>Uploaded Notes</span>
+      <span class="ss-tab-count ss-tabular">{{ uploaded|length }}</span>
+    </button>
+    <button type="button" class="ss-tab-btn" data-ss-tab="tab-saved" role="tab" aria-selected="false" aria-controls="tab-saved">
+      <i class="bi bi-bookmark"></i>
+      <span>Saved Notes</span>
+      <span class="ss-tab-count ss-tabular">{{ saved|length }}</span>
+    </button>
+    <button type="button" class="ss-tab-btn" data-ss-tab="tab-activity" role="tab" aria-selected="false" aria-controls="tab-activity">
+      <i class="bi bi-activity"></i>
+      <span>Student Activity</span>
+    </button>
+  </div>
+
+  <!-- Uploaded Notes Panel -->
+  <div id="tab-uploaded" class="ss-tab-panel is-active" role="tabpanel">
+    {% if uploaded %}
+      <div class="row g-4">
+        {% for note in uploaded %}
+          <div class="col-md-6 col-lg-4">
+            {% include 'includes/note_card.html' with note=note cta_label="View Details" %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="ss-empty-state">
+        <div class="ss-empty-icon"><i class="bi bi-cloud-arrow-up"></i></div>
+        <h3>You haven't uploaded any notes yet</h3>
+        <p>Share your semester summaries or lecture PDFs to help other students learn faster.</p>
+        <a href="{% url 'upload_note' %}" class="ss-btn ss-btn-primary">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <span>Upload Notes</span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Saved Notes Panel -->
+  <div id="tab-saved" class="ss-tab-panel" role="tabpanel">
+    {% if saved %}
+      <div class="row g-4">
+        {% for bm in saved %}
+          <div class="col-md-6 col-lg-4">
+            {% include 'includes/note_card.html' with note=bm.note cta_label="View Details" %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="ss-empty-state">
+        <div class="ss-empty-icon"><i class="bi bi-bookmark"></i></div>
+        <h3>No bookmarked notes yet</h3>
+        <p>Explore the library and bookmark notes you want to revisit during exam prep.</p>
+        <a href="{% url 'note_list' %}" class="ss-btn ss-btn-primary">
+          <i class="bi bi-compass"></i>
+          <span>Explore Notes</span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+
+  <!-- Student Activity Panel -->
+  <div id="tab-activity" class="ss-tab-panel" role="tabpanel">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="ss-card p-4 h-100">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h5 fw-bold mb-0">Your Discussions</h2>
+            <a href="{% url 'discussion_list' %}" class="small fw-semibold">View all</a>
+          </div>
+          {% if discussions %}
+            <div class="ss-list-stack">
+              {% for disc in discussions %}
+                <div class="ss-activity-row">
+                  <div class="min-w-0">
+                    <div class="fw-semibold text-truncate" style="color: var(--ss-text);">{{ disc.title }}</div>
+                    <div class="small ss-subtle ss-tabular mt-1">{{ disc.created_at|date:"d M Y" }} · {{ disc.comments.count }} repl{{ disc.comments.count|pluralize:"y,ies" }}</div>
+                  </div>
+                  <a href="{% url 'discussion_list' %}" class="ss-btn ss-btn-ghost ss-btn-sm flex-shrink-0">Open</a>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="ss-muted small mb-0">You haven't started any discussions yet.</p>
+          {% endif %}
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="ss-card p-4 h-100">
+          <div class="d-flex align-items-center justify-content-between mb-3">
+            <h2 class="h5 fw-bold mb-0">Your Reviews</h2>
+            <span class="ss-badge ss-badge-neutral ss-tabular">{{ reviews|length }} total</span>
+          </div>
+          {% if reviews %}
+            <div class="ss-list-stack">
+              {% for rev in reviews %}
+                <div class="ss-activity-row">
+                  <div class="min-w-0">
+                    <a href="{% url 'note_detail' rev.note.pk %}" class="fw-semibold d-block text-truncate">{{ rev.note.title }}</a>
+                    {% if rev.comment %}
+                      <p class="small ss-muted mb-1 text-truncate">{{ rev.comment }}</p>
+                    {% endif %}
+                    <div class="small ss-subtle ss-tabular">{{ rev.created_at|date:"d M Y" }}</div>
+                  </div>
+                  <span class="ss-badge ss-badge-star ss-tabular flex-shrink-0">
+                    <i class="bi bi-star-fill"></i> {{ rev.rating }}/5
+                  </span>
+                </div>
+              {% endfor %}
+            </div>
+          {% else %}
+            <p class="ss-muted small mb-0">You haven't submitted any note reviews yet.</p>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+  {% endwith %}
+</div>
+{% endblock %}

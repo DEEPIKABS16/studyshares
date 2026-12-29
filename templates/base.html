@@ -1,0 +1,254 @@
+{% load static %}
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}StudyShare — Student Notes Sharing Community{% endblock %}</title>
+  <meta name="description" content="StudyShare is a modern student community for discovering, sharing, bookmarking, and discussing academic notes.">
+
+  <!-- Typography: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Bootstrap 5 Grid/Utilities & Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
+
+  <!-- StudyShare Design System -->
+  <link rel="stylesheet" href="{% static 'css/tokens.css' %}">
+  <link rel="stylesheet" href="{% static 'css/style.css' %}">
+  {% block extra_css %}{% endblock %}
+</head>
+<body>
+  <!-- Sticky Responsive Navigation Bar -->
+  <header class="ss-navbar">
+    <nav class="navbar navbar-expand-lg py-2" aria-label="Primary navigation">
+      <div class="ss-container d-flex align-items-center justify-content-between flex-wrap">
+        <a class="ss-brand me-lg-4" href="{% url 'home' %}">
+          <span class="ss-brand-mark" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+              <path d="M9 8h6"/>
+              <path d="M9 12h4"/>
+            </svg>
+          </span>
+          <span class="ss-brand-text">Study<span>Share</span></span>
+        </a>
+
+        <button class="ss-navbar-toggler d-lg-none" type="button" data-bs-toggle="collapse" data-bs-target="#ssMainNav" aria-controls="ssMainNav" aria-expanded="false" aria-label="Toggle navigation">
+          <i class="bi bi-list fs-5"></i>
+        </button>
+
+        <div class="collapse navbar-collapse ss-navbar-collapse" id="ssMainNav">
+          {% with current=request.resolver_match.url_name %}
+          <ul class="navbar-nav me-auto mb-2 mb-lg-0 gap-1">
+            <li class="nav-item">
+              <a class="ss-nav-link {% if current == 'home' %}active{% endif %}" href="{% url 'home' %}">
+                <i class="bi bi-house-door"></i>
+                <span>Home</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="ss-nav-link {% if current == 'note_list' or current == 'note_detail' %}active{% endif %}" href="{% url 'note_list' %}">
+                <i class="bi bi-collection"></i>
+                <span>Explore Notes</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="ss-nav-link {% if current == 'discussion_list' or current == 'create_discussion' %}active{% endif %}" href="{% url 'discussion_list' %}">
+                <i class="bi bi-chat-square-text"></i>
+                <span>Discussions</span>
+              </a>
+            </li>
+            {% if user.is_authenticated %}
+            <li class="nav-item">
+              <a class="ss-nav-link {% if current == 'upload_note' %}active{% endif %}" href="{% url 'upload_note' %}">
+                <i class="bi bi-cloud-arrow-up"></i>
+                <span>Upload Notes</span>
+              </a>
+            </li>
+            <li class="nav-item">
+              <a class="ss-nav-link {% if current == 'my_bookmarks' %}active{% endif %}" href="{% url 'my_bookmarks' %}">
+                <i class="bi bi-bookmark"></i>
+                <span>Bookmarks</span>
+              </a>
+            </li>
+            {% endif %}
+          </ul>
+
+          <div class="d-flex align-items-lg-center flex-column flex-lg-row gap-2 ss-nav-auth-mobile">
+            {% if user.is_authenticated %}
+              <!-- Desktop Avatar Dropdown -->
+              <div class="dropdown d-none d-lg-block">
+                <button class="ss-user-trigger dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                  <span class="ss-avatar">{% if user.first_name %}{{ user.first_name|slice:":1" }}{{ user.last_name|slice:":1" }}{% else %}{{ user.username|slice:":2" }}{% endif %}</span>
+                  <span>{{ user.first_name|default:user.username }}</span>
+                </button>
+                <div class="dropdown-menu dropdown-menu-end ss-dropdown-menu">
+                  <div class="ss-dropdown-header">
+                    <div class="fw-semibold text-truncate" style="color: var(--ss-text); font-size: 0.9rem;">
+                      {{ user.get_full_name|default:user.username }}
+                    </div>
+                    <div class="small text-truncate ss-muted">@{{ user.username }}{% if user.department %} · {{ user.department }}{% endif %}</div>
+                  </div>
+                  <a class="ss-dropdown-item" href="{% url 'profile' %}">
+                    <i class="bi bi-person"></i>
+                    <span>My Profile</span>
+                  </a>
+                  <a class="ss-dropdown-item" href="{% url 'upload_note' %}">
+                    <i class="bi bi-cloud-arrow-up"></i>
+                    <span>Upload Notes</span>
+                  </a>
+                  <a class="ss-dropdown-item" href="{% url 'my_bookmarks' %}">
+                    <i class="bi bi-bookmark-heart"></i>
+                    <span>Saved Bookmarks</span>
+                  </a>
+                  {% if user.is_staff %}
+                  <a class="ss-dropdown-item" href="/admin/">
+                    <i class="bi bi-shield-check"></i>
+                    <span>Admin Panel</span>
+                  </a>
+                  {% endif %}
+                  <div class="ss-dropdown-divider"></div>
+                  <form method="post" action="{% url 'logout' %}" class="m-0">
+                    {% csrf_token %}
+                    <button type="submit" class="ss-dropdown-item ss-danger">
+                      <i class="bi bi-box-arrow-right"></i>
+                      <span>Log out</span>
+                    </button>
+                  </form>
+                </div>
+              </div>
+
+              <!-- Mobile Auth Links -->
+              <div class="d-lg-none d-flex flex-column gap-1 w-100">
+                <a class="ss-nav-link {% if current == 'profile' %}active{% endif %}" href="{% url 'profile' %}">
+                  <span class="ss-avatar ss-avatar-sm">{% if user.first_name %}{{ user.first_name|slice:":1" }}{% else %}{{ user.username|slice:":1" }}{% endif %}</span>
+                  <span>Profile (@{{ user.username }})</span>
+                </a>
+                <form method="post" action="{% url 'logout' %}" class="m-0 mt-1">
+                  {% csrf_token %}
+                  <button type="submit" class="ss-btn ss-btn-outline w-100 justify-content-center">
+                    <i class="bi bi-box-arrow-right"></i>
+                    <span>Log out</span>
+                  </button>
+                </form>
+              </div>
+            {% else %}
+              <a class="ss-btn ss-btn-ghost" href="{% url 'login' %}">Log in</a>
+              <a class="ss-btn ss-btn-primary" href="{% url 'register' %}">
+                <span>Create account</span>
+                <i class="bi bi-arrow-right"></i>
+              </a>
+            {% endif %}
+          </div>
+          {% endwith %}
+        </div>
+      </div>
+    </nav>
+  </header>
+
+  <!-- Main Content -->
+  <main class="ss-main">
+    {% if messages %}
+    <div class="ss-container pt-4">
+      <div class="ss-alert-stack" role="status" aria-live="polite">
+        {% for message in messages %}
+          <div class="ss-alert {% if 'success' in message.tags %}ss-alert-success{% elif 'error' in message.tags %}ss-alert-error{% elif 'warning' in message.tags %}ss-alert-warning{% else %}ss-alert-info{% endif %}">
+            {% if 'success' in message.tags %}
+              <i class="bi bi-check-circle-fill"></i>
+            {% elif 'error' in message.tags %}
+              <i class="bi bi-exclamation-circle-fill"></i>
+            {% elif 'warning' in message.tags %}
+              <i class="bi bi-exclamation-triangle-fill"></i>
+            {% else %}
+              <i class="bi bi-info-circle-fill"></i>
+            {% endif %}
+            <span>{{ message }}</span>
+            <button type="button" class="ss-alert-close" data-ss-dismiss aria-label="Dismiss notification">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+  </main>
+
+  <!-- Footer -->
+  <footer class="ss-footer">
+    <div class="ss-container">
+      <div class="row g-4 g-lg-5">
+        <div class="col-lg-4">
+          <a class="ss-brand mb-3" href="{% url 'home' %}">
+            <span class="ss-brand-mark" aria-hidden="true">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 19.5v-15A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1 0-5H20"/>
+                <path d="M9 8h6"/>
+                <path d="M9 12h4"/>
+              </svg>
+            </span>
+            <span class="ss-brand-text">Study<span>Share</span></span>
+          </a>
+          <p class="ss-muted small mb-0" style="max-width: 310px; line-height: 1.65;">
+            A calm, student-first community for sharing lecture notes, exam guides, and solving academic questions together.
+          </p>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2 offset-lg-1">
+          <h3 class="ss-footer-title">Platform</h3>
+          <ul class="ss-footer-links">
+            <li><a href="{% url 'home' %}">Home</a></li>
+            <li><a href="{% url 'note_list' %}">Explore Notes</a></li>
+            <li><a href="{% url 'discussion_list' %}">Discussions</a></li>
+          </ul>
+        </div>
+
+        <div class="col-6 col-md-4 col-lg-2">
+          <h3 class="ss-footer-title">Contribute</h3>
+          <ul class="ss-footer-links">
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'upload_note' %}">Upload Notes</a></li>
+              <li><a href="{% url 'my_bookmarks' %}">Saved Notes</a></li>
+              <li><a href="{% url 'create_discussion' %}">Start Discussion</a></li>
+            {% else %}
+              <li><a href="{% url 'register' %}">Join StudyShare</a></li>
+              <li><a href="{% url 'login' %}">Log in</a></li>
+              <li><a href="{% url 'note_list' %}">Browse Library</a></li>
+            {% endif %}
+          </ul>
+        </div>
+
+        <div class="col-12 col-md-4 col-lg-3">
+          <h3 class="ss-footer-title">Account</h3>
+          <ul class="ss-footer-links">
+            {% if user.is_authenticated %}
+              <li><a href="{% url 'profile' %}">Student Profile</a></li>
+              <li><a href="{% url 'my_bookmarks' %}">Bookmarks</a></li>
+            {% else %}
+              <li><a href="{% url 'register' %}">Create Student Account</a></li>
+              <li><a href="{% url 'login' %}">Sign in to Account</a></li>
+            {% endif %}
+          </ul>
+        </div>
+      </div>
+
+      <div class="ss-footer-bottom">
+        <span>&copy; {% now "Y" %} StudyShare · Student Notes Sharing Community</span>
+        <span class="d-inline-flex align-items-center gap-2">
+          <i class="bi bi-file-earmark-pdf" style="color: var(--ss-primary);"></i>
+          PDF notes · Free peer learning
+        </span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="{% static 'js/app.js' %}"></script>
+  {% block extra_js %}{% endblock %}
+</body>
+</html>

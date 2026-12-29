@@ -1,0 +1,192 @@
+{% extends 'base.html' %}
+{% block title %}Upload Notes — StudyShare{% endblock %}
+
+{% block content %}
+<div class="ss-container py-4 pb-5">
+  <div class="ss-upload-shell">
+    <nav class="ss-breadcrumb" aria-label="Breadcrumb">
+      <a href="{% url 'home' %}">Home</a>
+      <span class="ss-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+      <a href="{% url 'note_list' %}">Explore Notes</a>
+      <span class="ss-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+      <span style="color: var(--ss-text); font-weight: 500;">Upload Notes</span>
+    </nav>
+
+    <div class="mb-4">
+      <span class="ss-eyebrow">
+        <i class="bi bi-cloud-arrow-up"></i>
+        Contribute to StudyShare
+      </span>
+      <h1 class="ss-page-title">Upload Study Notes</h1>
+      <p class="ss-page-subtitle">Share clear, well-structured PDF notes to help classmates prepare for lectures and exams.</p>
+    </div>
+
+    <div class="ss-card ss-upload-card">
+      {% if form.non_field_errors %}
+        <div class="ss-alert ss-alert-error mb-4">
+          <i class="bi bi-exclamation-circle-fill"></i>
+          <div>{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+
+      <form method="post" enctype="multipart/form-data" data-ss-loading-form novalidate>
+        {% csrf_token %}
+
+        <div class="ss-form-group">
+          <label for="{{ form.title.id_for_label }}" class="ss-label">Note title <span style="color: var(--ss-danger-text);">*</span></label>
+          <input
+            type="text"
+            name="{{ form.title.html_name }}"
+            id="{{ form.title.id_for_label }}"
+            value="{{ form.title.value|default:'' }}"
+            class="ss-control"
+            placeholder="e.g., Operating Systems — Deadlocks & Memory Management"
+            maxlength="200"
+            required
+          >
+          {% if form.title.errors %}
+            <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.title.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="ss-form-group">
+          <label for="{{ form.subject.id_for_label }}" class="ss-label">Subject <span style="color: var(--ss-danger-text);">*</span></label>
+          <input
+            type="text"
+            name="{{ form.subject.html_name }}"
+            id="{{ form.subject.id_for_label }}"
+            value="{{ form.subject.value|default:'' }}"
+            class="ss-control"
+            placeholder="e.g., Data Structures, Database Management Systems"
+            maxlength="120"
+            required
+          >
+          {% if form.subject.errors %}
+            <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.subject.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="row g-3">
+          <div class="col-md-6">
+            <div class="ss-form-group">
+              <label for="{{ form.department.id_for_label }}" class="ss-label">Department <span style="color: var(--ss-danger-text);">*</span></label>
+              <select name="{{ form.department.html_name }}" id="{{ form.department.id_for_label }}" class="ss-select" required>
+                {% for value, label in form.department.field.choices %}
+                  <option value="{{ value }}" {% if form.department.value == value %}selected{% endif %}>{{ label }}</option>
+                {% endfor %}
+              </select>
+              {% if form.department.errors %}
+                <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.department.errors }}</div>
+              {% endif %}
+            </div>
+          </div>
+
+          <div class="col-md-6">
+            <div class="ss-form-group">
+              <label for="{{ form.semester.id_for_label }}" class="ss-label">Semester <span style="color: var(--ss-danger-text);">*</span></label>
+              <input
+                type="number"
+                name="{{ form.semester.html_name }}"
+                id="{{ form.semester.id_for_label }}"
+                value="{{ form.semester.value|default:'' }}"
+                class="ss-control ss-tabular"
+                min="1"
+                max="12"
+                placeholder="e.g., 4"
+                required
+              >
+              {% if form.semester.errors %}
+                <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.semester.errors }}</div>
+              {% endif %}
+            </div>
+          </div>
+        </div>
+
+        <div class="ss-form-group">
+          <label for="{{ form.description.id_for_label }}" class="ss-label">Description <span class="fw-normal ss-subtle">(optional)</span></label>
+          <textarea
+            name="{{ form.description.html_name }}"
+            id="{{ form.description.id_for_label }}"
+            class="ss-textarea"
+            rows="3"
+            placeholder="Summarize the units, lecture topics, or exam questions covered in this PDF..."
+          >{{ form.description.value|default:'' }}</textarea>
+          {% if form.description.errors %}
+            <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.description.errors }}</div>
+          {% endif %}
+        </div>
+
+        <!-- Drag & Drop File Upload Zone -->
+        <div class="ss-form-group">
+          <label for="{{ form.file.id_for_label }}" class="ss-label">PDF file <span style="color: var(--ss-danger-text);">*</span></label>
+          <div id="ss-dropzone" class="ss-dropzone {% if form.file.errors %}has-error{% endif %}">
+            <input
+              type="file"
+              name="{{ form.file.html_name }}"
+              id="{{ form.file.id_for_label }}"
+              accept=".pdf,application/pdf"
+              required
+            >
+            <div class="ss-dropzone-icon" aria-hidden="true">
+              <i class="bi bi-file-earmark-arrow-up"></i>
+            </div>
+            <div class="fw-bold mb-1" style="color: var(--ss-text); font-size: 1rem;">
+              Drag and drop your PDF here
+            </div>
+            <p class="ss-muted small mb-3">
+              or click anywhere in this box to choose a file from your device
+            </p>
+            <span class="ss-btn ss-btn-secondary ss-btn-sm">
+              <i class="bi bi-folder2-open"></i>
+              <span>Browse PDF file</span>
+            </span>
+
+            <!-- Selected File Preview -->
+            <div class="ss-file-selected" aria-live="polite">
+              <div class="ss-icon-box-pdf" style="width: 38px; height: 38px; font-size: 1.05rem;">
+                <i class="bi bi-file-earmark-pdf-fill"></i>
+              </div>
+              <div class="min-w-0">
+                <div id="ss-file-name" class="fw-semibold text-truncate" style="font-size: 0.9rem; color: var(--ss-text);"></div>
+                <div id="ss-file-size" class="small ss-muted ss-tabular"></div>
+              </div>
+              <button type="button" id="ss-file-clear" class="ss-file-clear" aria-label="Remove selected file" title="Remove file">
+                <i class="bi bi-x-lg"></i>
+              </button>
+            </div>
+          </div>
+
+          <div id="ss-file-client-error" class="ss-field-error d-none" role="alert"></div>
+          {% if form.file.errors %}
+            <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.file.errors }}</div>
+          {% endif %}
+
+          <div class="d-flex flex-wrap gap-3 mt-2 ss-field-help">
+            <span class="d-inline-flex align-items-center gap-1">
+              <i class="bi bi-filetype-pdf" style="color: var(--ss-primary);"></i>
+              PDF format only (.pdf)
+            </span>
+            <span class="d-inline-flex align-items-center gap-1">
+              <i class="bi bi-hdd" style="color: var(--ss-primary);"></i>
+              Maximum file size: 10 MB
+            </span>
+          </div>
+        </div>
+
+        <hr class="ss-divider">
+
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3">
+          <a href="{% url 'note_list' %}" class="ss-btn ss-btn-ghost">
+            <i class="bi bi-arrow-left"></i>
+            <span>Cancel</span>
+          </a>
+          <button type="submit" class="ss-btn ss-btn-primary ss-btn-lg" data-loading-text="Uploading PDF...">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <span>Upload Notes</span>
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>
+{% endblock %}

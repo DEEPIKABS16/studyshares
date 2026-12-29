@@ -1,0 +1,293 @@
+{% extends 'base.html' %}
+{% block title %}StudyShare — Your Knowledge. Your Community.{% endblock %}
+
+{% block content %}
+<!-- Hero Section -->
+<section class="ss-hero">
+  <div class="ss-hero-grid-pattern" aria-hidden="true"></div>
+  <div class="ss-container position-relative">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-6">
+        <span class="ss-eyebrow">
+          <span class="ss-eyebrow-dot" aria-hidden="true"></span>
+          Student Notes Sharing Community
+        </span>
+        <h1 class="ss-hero-title">
+          Your Knowledge.<br>
+          <span class="ss-gradient-text">Your Community.</span>
+        </h1>
+        <p class="ss-hero-copy">
+          Discover peer-curated PDF study notes, organize your semester resources with bookmarks, and collaborate in academic discussions — all in one calm, focused space.
+        </p>
+        <div class="d-flex flex-wrap gap-3">
+          <a href="{% url 'note_list' %}" class="ss-btn ss-btn-primary ss-btn-lg">
+            <i class="bi bi-search"></i>
+            <span>Explore Notes</span>
+          </a>
+          <a href="{% url 'upload_note' %}" class="ss-btn ss-btn-outline ss-btn-lg">
+            <i class="bi bi-cloud-arrow-up"></i>
+            <span>Share Your Notes</span>
+          </a>
+        </div>
+        <div class="ss-hero-meta">
+          <span class="ss-hero-meta-item">
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+            Structured PDF library
+          </span>
+          <span class="ss-hero-meta-item">
+            <i class="bi bi-bookmark-check-fill"></i>
+            Save for exam prep
+          </span>
+          <span class="ss-hero-meta-item">
+            <i class="bi bi-chat-dots-fill"></i>
+            Peer Q&amp;A discussions
+          </span>
+        </div>
+      </div>
+
+      <div class="col-lg-6">
+        <div class="ss-hero-visual" aria-hidden="true">
+          <!-- Custom Editorial SVG Illustration in StudyShare Palette -->
+          <svg viewBox="0 0 520 420" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Illustration of organized student notes and community study cards">
+            <defs>
+              <linearGradient id="ssGlow" x1="60" y1="30" x2="460" y2="390" gradientUnits="userSpaceOnUse">
+                <stop stop-color="#DDF3E8"/>
+                <stop offset="1" stop-color="#EDF7F2"/>
+              </linearGradient>
+              <linearGradient id="ssGreenGrad" x1="0" y1="0" x2="1" y2="1">
+                <stop stop-color="#176B50"/>
+                <stop offset="1" stop-color="#228B68"/>
+              </linearGradient>
+              <filter id="ssSoftShadow" x="-15%" y="-15%" width="130%" height="140%">
+                <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#172B24" flood-opacity="0.08"/>
+              </filter>
+            </defs>
+
+            <!-- Soft ambient backdrop -->
+            <circle cx="270" cy="212" r="168" fill="url(#ssGlow)"/>
+            <circle cx="110" cy="96" r="24" fill="#DDF3E8" opacity="0.8"/>
+            <circle cx="430" cy="332" r="18" fill="#176B50" opacity="0.1"/>
+            <path d="M90 296 L102 284 M90 284 L102 296" stroke="#176B50" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+            <path d="M412 86 L422 76 M412 76 L422 86" stroke="#176B50" stroke-opacity="0.22" stroke-width="2.5" stroke-linecap="round"/>
+
+            <!-- Back rotated document card -->
+            <g transform="rotate(-7 175 180)" filter="url(#ssSoftShadow)">
+              <rect x="64" y="88" width="224" height="248" rx="18" fill="#FFFFFF" stroke="#E5EDE8" stroke-width="1.5"/>
+              <rect x="86" y="114" width="54" height="20" rx="10" fill="#EBF4FE"/>
+              <rect x="96" y="121" width="34" height="6" rx="3" fill="#1B5598" opacity="0.6"/>
+              <rect x="86" y="150" width="166" height="12" rx="6" fill="#DCE5DF"/>
+              <rect x="86" y="172" width="128" height="9" rx="4.5" fill="#E9EFEA"/>
+              <rect x="86" y="200" width="178" height="7" rx="3.5" fill="#EEF3F0"/>
+              <rect x="86" y="216" width="152" height="7" rx="3.5" fill="#EEF3F0"/>
+              <rect x="86" y="232" width="168" height="7" rx="3.5" fill="#EEF3F0"/>
+              <rect x="86" y="278" width="88" height="30" rx="9" fill="#F2F6F4"/>
+            </g>
+
+            <!-- Primary elevated note card -->
+            <g filter="url(#ssSoftShadow)">
+              <rect x="164" y="54" width="268" height="292" rx="22" fill="#FFFFFF" stroke="#E5EDE8" stroke-width="1.5"/>
+              <!-- Card header strip -->
+              <rect x="188" y="80" width="44" height="44" rx="12" fill="#FEEFEF" stroke="#FAD4D4"/>
+              <path d="M204 94h9l5 5v14a2 2 0 0 1-2 2h-12a2 2 0 0 1-2-2V96a2 2 0 0 1 2-2z" fill="none" stroke="#C53030" stroke-width="1.8" stroke-linejoin="round"/>
+              <path d="M213 94v5h5" fill="none" stroke="#C53030" stroke-width="1.8" stroke-linejoin="round"/>
+              <rect x="206" y="105" width="8" height="2.2" rx="1" fill="#C53030"/>
+              <rect x="206" y="109.5" width="6" height="2.2" rx="1" fill="#C53030"/>
+
+              <!-- Dept & Sem pills -->
+              <rect x="246" y="85" width="60" height="22" rx="11" fill="#DDF3E8"/>
+              <text x="276" y="99.5" text-anchor="middle" fill="#176B50" font-family="Inter, sans-serif" font-size="10.5" font-weight="700">CSE</text>
+              <rect x="314" y="85" width="62" height="22" rx="11" fill="#F2F6F4" stroke="#E5EDE8"/>
+              <text x="345" y="99.5" text-anchor="middle" fill="#3E524A" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Sem 5</text>
+
+              <!-- Title lines -->
+              <rect x="188" y="146" width="212" height="14" rx="7" fill="#172B24"/>
+              <rect x="188" y="170" width="154" height="10" rx="5" fill="#718078" opacity="0.45"/>
+
+              <!-- Structured note outline rows -->
+              <rect x="188" y="200" width="220" height="58" rx="12" fill="#F8FAFC" stroke="#E5EDE8"/>
+              <rect x="204" y="216" width="110" height="7" rx="3.5" fill="#176B50" opacity="0.35"/>
+              <rect x="204" y="232" width="174" height="6" rx="3" fill="#CBD7D0"/>
+              <rect x="204" y="244" width="142" height="6" rx="3" fill="#DDE6E0"/>
+
+              <!-- Divider -->
+              <line x1="188" y1="278" x2="408" y2="278" stroke="#E5EDE8"/>
+
+              <!-- Rating stars -->
+              <g transform="translate(188, 294)">
+                <circle cx="13" cy="13" r="13" fill="url(#ssGreenGrad)"/>
+                <text x="13" y="17" text-anchor="middle" fill="#FFFFFF" font-family="Plus Jakarta Sans, sans-serif" font-size="10" font-weight="700">A</text>
+                <rect x="34" y="6" width="70" height="6.5" rx="3.25" fill="#172B24" opacity="0.72"/>
+                <rect x="34" y="16" width="48" height="5.5" rx="2.75" fill="#8F9E96" opacity="0.6"/>
+              </g>
+              <rect x="330" y="293" width="78" height="30" rx="9" fill="#176B50"/>
+              <text x="369" y="312" text-anchor="middle" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="10.5" font-weight="600">Open PDF</text>
+            </g>
+
+            <!-- Floating rating pill -->
+            <g filter="url(#ssSoftShadow)">
+              <rect x="348" y="34" width="132" height="44" rx="14" fill="#FFFFFF" stroke="#E5EDE8"/>
+              <circle cx="372" cy="56" r="12" fill="#FEF8E8"/>
+              <path d="M372 49l1.9 3.9 4.3.6-3.1 3 .7 4.3-3.8-2-3.8 2 .7-4.3-3.1-3 4.3-.6L372 49z" fill="#E8A317"/>
+              <text x="394" y="53" fill="#172B24" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="800">Peer Rated</text>
+              <text x="394" y="66" fill="#718078" font-family="Inter, sans-serif" font-size="9.5" font-weight="500">Trusted reviews</text>
+            </g>
+
+            <!-- Floating community pill -->
+            <g filter="url(#ssSoftShadow)" transform="translate(0, 26)">
+              <rect x="52" y="308" width="186" height="60" rx="16" fill="#FFFFFF" stroke="#E5EDE8"/>
+              <rect x="68" y="324" width="28" height="28" rx="9" fill="#DDF3E8"/>
+              <path d="M76 334h12v7h-6l-3 2.5V341h-3v-7z" fill="none" stroke="#176B50" stroke-width="1.7" stroke-linejoin="round"/>
+              <text x="108" y="335" fill="#172B24" font-family="Plus Jakarta Sans, sans-serif" font-size="11.5" font-weight="700">Study Discussions</text>
+              <text x="108" y="350" fill="#718078" font-family="Inter, sans-serif" font-size="10">Ask questions &amp; reply</text>
+            </g>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- A. Platform Highlights -->
+<section class="ss-section ss-section-alt">
+  <div class="ss-container">
+    <div class="row g-4">
+      <div class="col-md-4 ss-reveal">
+        <div class="ss-card ss-card-hover ss-feature-card">
+          <div class="ss-icon-box">
+            <i class="bi bi-journal-bookmark-fill"></i>
+          </div>
+          <h3>Discover Study Materials</h3>
+          <p>Quickly search and filter approved PDF notes by subject, department, and semester to find exactly what you need before exams.</p>
+        </div>
+      </div>
+      <div class="col-md-4 ss-reveal">
+        <div class="ss-card ss-card-hover ss-feature-card">
+          <div class="ss-icon-box">
+            <i class="bi bi-cloud-upload-fill"></i>
+          </div>
+          <h3>Share Your Knowledge</h3>
+          <p>Upload clean lecture notes and summaries directly in PDF format (up to 10 MB) so classmates can learn from your preparation.</p>
+        </div>
+      </div>
+      <div class="col-md-4 ss-reveal">
+        <div class="ss-card ss-card-hover ss-feature-card">
+          <div class="ss-icon-box">
+            <i class="bi bi-people-fill"></i>
+          </div>
+          <h3>Connect With Students</h3>
+          <p>Rate and review helpful notes, bookmark favorites, and join focused academic discussions to clear doubts together.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- B. Recently Uploaded Notes (Real Django Data) -->
+<section class="ss-section">
+  <div class="ss-container">
+    <div class="ss-section-header ss-reveal">
+      <div>
+        <span class="ss-eyebrow">
+          <i class="bi bi-clock-history"></i>
+          Fresh from the library
+        </span>
+        <h2 class="ss-section-title">Recently Uploaded Notes</h2>
+        <p class="ss-section-desc">Explore the latest approved study materials shared by students across departments.</p>
+      </div>
+      <a href="{% url 'note_list' %}" class="ss-btn ss-btn-outline">
+        <span>Browse all notes</span>
+        <i class="bi bi-arrow-right"></i>
+      </a>
+    </div>
+
+    {% if latest_notes %}
+      <div class="row g-4">
+        {% for note in latest_notes %}
+          <div class="col-md-6 col-lg-4 ss-reveal">
+            {% include 'includes/note_card.html' with note=note cta_label="View Notes" %}
+          </div>
+        {% endfor %}
+      </div>
+    {% else %}
+      <div class="ss-empty-state ss-reveal">
+        <div class="ss-empty-icon">
+          <i class="bi bi-journal-plus"></i>
+        </div>
+        <h3>No notes have been uploaded yet</h3>
+        <p>Be the first student to contribute lecture notes or study guides for your semester.</p>
+        <a href="{% url 'upload_note' %}" class="ss-btn ss-btn-primary">
+          <i class="bi bi-cloud-arrow-up"></i>
+          <span>Share Your Notes</span>
+        </a>
+      </div>
+    {% endif %}
+  </div>
+</section>
+
+<!-- C. How It Works -->
+<section class="ss-section ss-section-alt">
+  <div class="ss-container">
+    <div class="text-center mx-auto mb-5 ss-reveal" style="max-width: 580px;">
+      <span class="ss-eyebrow">
+        <i class="bi bi-compass"></i>
+        Simple workflow
+      </span>
+      <h2 class="ss-section-title mt-3">How StudyShare Works</h2>
+      <p class="ss-section-desc mx-auto">Built to keep revision calm, organized, and collaborative from day one of the semester.</p>
+    </div>
+
+    <div class="row g-4">
+      <div class="col-md-4 ss-reveal">
+        <div class="ss-step-card">
+          <span class="ss-step-number">01</span>
+          <h3>Discover</h3>
+          <p>Browse the notes library by department, semester, or keyword. Preview subjects, upload dates, and student reviews before downloading.</p>
+        </div>
+      </div>
+      <div class="col-md-4 ss-reveal">
+        <div class="ss-step-card">
+          <span class="ss-step-number">02</span>
+          <h3>Upload</h3>
+          <p>Create a free student account and upload well-organized PDF notes with subject, department, and semester details in seconds.</p>
+        </div>
+      </div>
+      <div class="col-md-4 ss-reveal">
+        <div class="ss-step-card">
+          <span class="ss-step-number">03</span>
+          <h3>Learn Together</h3>
+          <p>Bookmark key resources, leave helpful star ratings, and ask or answer questions in the community discussions space.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- D. Community Discussions Callout -->
+<section class="ss-section pb-2">
+  <div class="ss-container">
+    <div class="ss-cta-banner ss-reveal">
+      <div class="row align-items-center g-4 position-relative">
+        <div class="col-lg-8">
+          <span class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-3" style="background: rgba(255,255,255,0.14); font-size: 0.8rem; font-weight: 600;">
+            <i class="bi bi-chat-square-text"></i>
+            Academic Community
+          </span>
+          <h2>Stuck on a concept or exam topic?</h2>
+          <p>Start a thread in StudyShare Discussions to ask questions, share study strategies, and get answers from fellow students.</p>
+        </div>
+        <div class="col-lg-4 d-flex flex-wrap gap-2 justify-content-lg-end">
+          <a href="{% url 'discussion_list' %}" class="ss-btn ss-btn-white ss-btn-lg">
+            <i class="bi bi-chat-dots"></i>
+            <span>Join Discussions</span>
+          </a>
+          {% if user.is_authenticated %}
+            <a href="{% url 'create_discussion' %}" class="ss-btn ss-btn-outline-white ss-btn-lg">
+              <span>Ask a Question</span>
+            </a>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+{% endblock %}

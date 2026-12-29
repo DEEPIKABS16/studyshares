@@ -1,0 +1,304 @@
+{% extends 'base.html' %}
+{% block title %}{{ note.title }} — StudyShare{% endblock %}
+
+{% block content %}
+<div class="ss-container py-4 pb-5">
+  <!-- Breadcrumb -->
+  <nav class="ss-breadcrumb" aria-label="Breadcrumb">
+    <a href="{% url 'home' %}">Home</a>
+    <span class="ss-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+    <a href="{% url 'note_list' %}">Explore Notes</a>
+    <span class="ss-breadcrumb-sep"><i class="bi bi-chevron-right"></i></span>
+    <span class="text-truncate" style="color: var(--ss-text); font-weight: 500; max-width: 280px;">{{ note.title }}</span>
+  </nav>
+
+  <div class="row g-4 align-items-start">
+    <!-- Left Column: Note Info & Reviews -->
+    <div class="col-lg-8">
+      <article class="ss-card ss-detail-card mb-4">
+        <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+          <span class="ss-badge ss-badge-pdf">
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+            PDF Document
+          </span>
+          <span class="ss-badge ss-dept-{{ note.department }}">{{ note.get_department_display }}</span>
+          <span class="ss-badge ss-badge-neutral ss-tabular">Semester {{ note.semester }}</span>
+          {% if average %}
+            <span class="ss-badge ss-badge-star ss-tabular">
+              <i class="bi bi-star-fill"></i>
+              {{ average|floatformat:1 }} / 5
+            </span>
+          {% endif %}
+        </div>
+
+        <h1 class="ss-detail-title">{{ note.title }}</h1>
+
+        <div class="d-flex flex-wrap align-items-center gap-3 mb-4 ss-muted" style="font-size: 0.92rem;">
+          <span class="d-inline-flex align-items-center gap-2 fw-medium" style="color: var(--ss-text-secondary);">
+            <i class="bi bi-book" style="color: var(--ss-primary);"></i>
+            {{ note.subject }}
+          </span>
+          <span aria-hidden="true" style="color: var(--ss-border-strong);">•</span>
+          <span class="d-inline-flex align-items-center gap-2">
+            <span class="ss-avatar ss-avatar-sm ss-avatar-soft">{{ note.uploaded_by.username|slice:":1" }}</span>
+            Uploaded by <strong style="color: var(--ss-text);">{{ note.uploaded_by.username }}</strong>
+          </span>
+        </div>
+
+        {% if note.description %}
+          <div class="mb-4 p-3 p-md-4 rounded-3" style="background: var(--ss-bg); border: 1px solid var(--ss-border);">
+            <h2 class="h6 fw-bold mb-2" style="color: var(--ss-text);">About these notes</h2>
+            <p class="ss-detail-description mb-0">{{ note.description }}</p>
+          </div>
+        {% else %}
+          <p class="ss-muted fst-italic mb-4">No additional description was provided for this note.</p>
+        {% endif %}
+
+        <!-- Structured Metadata Tiles -->
+        <div class="ss-meta-grid">
+          <div class="ss-meta-tile">
+            <div class="ss-meta-tile-label">Department</div>
+            <div class="ss-meta-tile-value">
+              <i class="bi bi-building" style="color: var(--ss-primary);"></i>
+              <span>{{ note.get_department_display }}</span>
+            </div>
+          </div>
+          <div class="ss-meta-tile">
+            <div class="ss-meta-tile-label">Semester</div>
+            <div class="ss-meta-tile-value ss-tabular">
+              <i class="bi bi-layers" style="color: var(--ss-primary);"></i>
+              <span>Semester {{ note.semester }}</span>
+            </div>
+          </div>
+          <div class="ss-meta-tile">
+            <div class="ss-meta-tile-label">Uploaded On</div>
+            <div class="ss-meta-tile-value ss-tabular">
+              <i class="bi bi-calendar3" style="color: var(--ss-primary);"></i>
+              <span>{{ note.created_at|date:"d M Y" }}</span>
+            </div>
+          </div>
+          <div class="ss-meta-tile">
+            <div class="ss-meta-tile-label">Downloads</div>
+            <div class="ss-meta-tile-value ss-tabular">
+              <i class="bi bi-download" style="color: var(--ss-primary);"></i>
+              <span>{{ note.downloads }} download{{ note.downloads|pluralize }}</span>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <!-- Reviews Section -->
+      <section class="ss-card ss-detail-card" aria-labelledby="reviews-heading">
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 mb-4">
+          <div>
+            <h2 id="reviews-heading" class="h4 fw-bold mb-1">Student Reviews</h2>
+            <p class="ss-muted small mb-0">
+              {% with count=reviews|length %}
+                {{ count }} review{{ count|pluralize }} submitted by students
+              {% endwith %}
+            </p>
+          </div>
+          {% if average %}
+            <div class="d-flex align-items-center gap-3 px-3 py-2 rounded-3" style="background: var(--ss-star-bg); border: 1px solid #F6E1A8;">
+              <span class="fw-bold fs-4 ss-tabular" style="color: var(--ss-text); line-height: 1;">{{ average|floatformat:1 }}</span>
+              <div>
+                <div class="ss-stars" aria-label="Average rating {{ average|floatformat:1 }} out of 5">
+                  <i class="bi {% if average >= 0.8 %}bi-star-fill{% elif average >= 0.3 %}bi-star-half{% else %}bi-star{% endif %}"></i>
+                  <i class="bi {% if average >= 1.8 %}bi-star-fill{% elif average >= 1.3 %}bi-star-half{% else %}bi-star{% endif %}"></i>
+                  <i class="bi {% if average >= 2.8 %}bi-star-fill{% elif average >= 2.3 %}bi-star-half{% else %}bi-star{% endif %}"></i>
+                  <i class="bi {% if average >= 3.8 %}bi-star-fill{% elif average >= 3.3 %}bi-star-half{% else %}bi-star{% endif %}"></i>
+                  <i class="bi {% if average >= 4.8 %}bi-star-fill{% elif average >= 4.3 %}bi-star-half{% else %}bi-star{% endif %}"></i>
+                </div>
+                <div class="small fw-medium" style="color: #9A6700;">Average rating</div>
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <!-- Existing Reviews List -->
+        {% if reviews %}
+          <div class="ss-list-stack mb-4">
+            {% for review in reviews %}
+              <div class="ss-review-card">
+                <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+                  <div class="d-flex align-items-center gap-2">
+                    <span class="ss-avatar ss-avatar-sm ss-avatar-soft">{{ review.user.username|slice:":1" }}</span>
+                    <div>
+                      <div class="fw-semibold" style="font-size: 0.92rem; color: var(--ss-text);">{{ review.user.username }}</div>
+                      <div class="ss-subtle ss-tabular" style="font-size: 0.78rem;">{{ review.created_at|date:"d M Y" }}</div>
+                    </div>
+                  </div>
+                  <div class="d-flex align-items-center gap-2">
+                    <div class="ss-stars" aria-label="{{ review.rating }} out of 5 stars">
+                      <i class="bi {% if review.rating >= 1 %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+                      <i class="bi {% if review.rating >= 2 %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+                      <i class="bi {% if review.rating >= 3 %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+                      <i class="bi {% if review.rating >= 4 %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+                      <i class="bi {% if review.rating >= 5 %}bi-star-fill{% else %}bi-star{% endif %}"></i>
+                    </div>
+                    <span class="small fw-semibold ss-tabular" style="color: var(--ss-text-secondary);">{{ review.rating }}/5</span>
+                  </div>
+                </div>
+                {% if review.comment %}
+                  <p class="mb-0" style="color: var(--ss-text-secondary); font-size: 0.93rem; line-height: 1.6; white-space: pre-line;">{{ review.comment }}</p>
+                {% else %}
+                  <p class="mb-0 ss-subtle small fst-italic">Rated without a written comment.</p>
+                {% endif %}
+              </div>
+            {% endfor %}
+          </div>
+        {% else %}
+          <div class="text-center py-4 px-3 rounded-3 mb-4" style="background: var(--ss-bg); border: 1px dashed var(--ss-border-strong);">
+            <i class="bi bi-chat-square-heart fs-3 d-block mb-2" style="color: var(--ss-primary);"></i>
+            <p class="fw-semibold mb-1" style="color: var(--ss-text);">No reviews yet</p>
+            <p class="ss-muted small mb-0">Downloaded these notes? Share a rating to help classmates know how useful they are.</p>
+          </div>
+        {% endif %}
+
+        <!-- Review Submission Form -->
+        <hr class="ss-divider">
+        {% if user.is_authenticated %}
+          <div>
+            <h3 class="h5 fw-bold mb-1">Write or update your review</h3>
+            <p class="ss-muted small mb-3">Submitting again updates your existing review for this note.</p>
+
+            <form method="post" action="{% url 'add_review' note.pk %}" data-ss-loading-form>
+              {% csrf_token %}
+              <div class="ss-form-group">
+                <label class="ss-label" for="{{ review_form.rating.id_for_label }}">Your rating</label>
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <div class="ss-rating-picker" data-ss-rating-picker data-target-input="{{ review_form.rating.id_for_label }}" role="group" aria-label="Choose star rating">
+                    <button type="button" class="ss-star-btn" data-value="1" aria-label="1 star"><i class="bi bi-star"></i></button>
+                    <button type="button" class="ss-star-btn" data-value="2" aria-label="2 stars"><i class="bi bi-star"></i></button>
+                    <button type="button" class="ss-star-btn" data-value="3" aria-label="3 stars"><i class="bi bi-star"></i></button>
+                    <button type="button" class="ss-star-btn" data-value="4" aria-label="4 stars"><i class="bi bi-star"></i></button>
+                    <button type="button" class="ss-star-btn" data-value="5" aria-label="5 stars"><i class="bi bi-star"></i></button>
+                  </div>
+                  <span id="ss-rating-label" class="ss-rating-label">Select a rating</span>
+                </div>
+                <input
+                  type="hidden"
+                  name="{{ review_form.rating.html_name }}"
+                  id="{{ review_form.rating.id_for_label }}"
+                  value="{{ review_form.rating.value|default:'' }}"
+                  required
+                >
+                {% if review_form.rating.errors %}
+                  <div class="ss-field-error">{{ review_form.rating.errors }}</div>
+                {% endif %}
+              </div>
+
+              <div class="ss-form-group">
+                <label class="ss-label" for="{{ review_form.comment.id_for_label }}">Comment <span class="fw-normal ss-subtle">(optional)</span></label>
+                <textarea
+                  name="{{ review_form.comment.html_name }}"
+                  id="{{ review_form.comment.id_for_label }}"
+                  class="ss-textarea"
+                  rows="3"
+                  placeholder="How helpful were these notes for lectures or exam revision?"
+                >{{ review_form.comment.value|default:'' }}</textarea>
+                {% if review_form.comment.errors %}
+                  <div class="ss-field-error">{{ review_form.comment.errors }}</div>
+                {% endif %}
+              </div>
+
+              <button type="submit" class="ss-btn ss-btn-primary" data-loading-text="Saving review...">
+                <i class="bi bi-send"></i>
+                <span>Submit review</span>
+              </button>
+            </form>
+          </div>
+        {% else %}
+          <div class="d-flex flex-wrap align-items-center justify-content-between gap-3 p-3 rounded-3" style="background: var(--ss-accent-mint); border: 1px solid #C6E6D6;">
+            <div>
+              <div class="fw-semibold" style="color: var(--ss-text);">Want to rate or review these notes?</div>
+              <div class="small ss-muted">Log in with your student account to leave feedback.</div>
+            </div>
+            <a href="{% url 'login' %}?next={{ request.path }}" class="ss-btn ss-btn-primary ss-btn-sm">
+              <i class="bi bi-box-arrow-in-right"></i>
+              <span>Log in to review</span>
+            </a>
+          </div>
+        {% endif %}
+      </section>
+    </div>
+
+    <!-- Right Column: Sticky Actions Sidebar -->
+    <div class="col-lg-4">
+      <aside class="ss-card ss-action-panel">
+        <div class="d-flex align-items-center gap-3 mb-3 pb-3" style="border-bottom: 1px solid var(--ss-border);">
+          <div class="ss-icon-box-pdf" style="width: 50px; height: 50px; font-size: 1.4rem;">
+            <i class="bi bi-file-earmark-pdf-fill"></i>
+          </div>
+          <div class="min-w-0">
+            <div class="fw-bold text-truncate" style="color: var(--ss-text); font-size: 0.95rem;">Ready to study</div>
+            <div class="small ss-muted">PDF Resource · Verified</div>
+          </div>
+        </div>
+
+        <div class="d-grid gap-2 mb-3">
+          {% if user.is_authenticated %}
+            <form method="post" action="{% url 'download_note' note.pk %}" class="d-grid">
+              {% csrf_token %}
+              <button type="submit" class="ss-btn ss-btn-primary ss-btn-lg w-100">
+                <i class="bi bi-download"></i>
+                <span>Download PDF</span>
+              </button>
+            </form>
+
+            <form method="post" action="{% url 'toggle_bookmark' note.pk %}" class="d-grid">
+              {% csrf_token %}
+              {% if bookmarked %}
+                <button type="submit" class="ss-btn ss-btn-bookmark-active w-100">
+                  <i class="bi bi-bookmark-fill"></i>
+                  <span>Remove Bookmark</span>
+                </button>
+              {% else %}
+                <button type="submit" class="ss-btn ss-btn-outline w-100">
+                  <i class="bi bi-bookmark"></i>
+                  <span>Save to Bookmarks</span>
+                </button>
+              {% endif %}
+            </form>
+          {% else %}
+            <a href="{% url 'login' %}?next={{ request.path }}" class="ss-btn ss-btn-primary ss-btn-lg w-100">
+              <i class="bi bi-box-arrow-in-right"></i>
+              <span>Log in to Download PDF</span>
+            </a>
+            <a href="{% url 'register' %}" class="ss-btn ss-btn-outline w-100">
+              <i class="bi bi-person-plus"></i>
+              <span>Create Free Account</span>
+            </a>
+          {% endif %}
+
+          <button type="button" class="ss-btn ss-btn-ghost w-100" data-ss-copy-url>
+            <i class="bi bi-link-45deg"></i>
+            <span>Copy link to share</span>
+          </button>
+        </div>
+
+        <div class="ss-info-list pt-2" style="border-top: 1px solid var(--ss-border);">
+          <div class="ss-info-item">
+            <span class="ss-info-label"><i class="bi bi-person"></i> Uploader</span>
+            <span class="ss-info-value">{{ note.uploaded_by.username }}</span>
+          </div>
+          <div class="ss-info-item">
+            <span class="ss-info-label"><i class="bi bi-download"></i> Downloads</span>
+            <span class="ss-info-value ss-tabular">{{ note.downloads }}</span>
+          </div>
+          <div class="ss-info-item">
+            <span class="ss-info-label"><i class="bi bi-star"></i> Rating</span>
+            <span class="ss-info-value ss-tabular">
+              {% if average %}{{ average|floatformat:1 }} / 5{% else %}Not rated{% endif %}
+            </span>
+          </div>
+          <div class="ss-info-item">
+            <span class="ss-info-label"><i class="bi bi-calendar3"></i> Added</span>
+            <span class="ss-info-value ss-tabular">{{ note.created_at|date:"d M Y" }}</span>
+          </div>
+        </div>
+      </aside>
+    </div>
+  </div>
+</div>
+{% endblock %}

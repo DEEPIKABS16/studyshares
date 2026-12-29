@@ -1,0 +1,120 @@
+{% extends 'base.html' %}
+{% block title %}Log in — StudyShare{% endblock %}
+
+{% block content %}
+<div class="ss-container ss-auth-wrapper">
+  <div class="ss-auth-shell">
+    <!-- Decorative Brand Side -->
+    <aside class="ss-auth-aside">
+      <div>
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-4" style="background: rgba(255,255,255,0.14); font-size: 0.8rem; font-weight: 600;">
+          <i class="bi bi-sparkles"></i>
+          Welcome back
+        </div>
+        <h2>Pick up right where your studies left off.</h2>
+        <p>Access your bookmarked PDFs, share fresh lecture notes, and continue academic discussions with your classmates.</p>
+
+        <ul class="ss-auth-perks">
+          <li><i class="bi bi-check2"></i> Download verified PDF notes anytime</li>
+          <li><i class="bi bi-check2"></i> Bookmark guides for quick exam revision</li>
+          <li><i class="bi bi-check2"></i> Rate notes and ask questions in discussions</li>
+        </ul>
+      </div>
+
+      <!-- Subtle Educational Graphic -->
+      <div class="pt-3" aria-hidden="true">
+        <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-100" style="max-width: 340px;">
+          <rect x="6" y="18" width="210" height="114" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)"/>
+          <rect x="24" y="38" width="48" height="16" rx="8" fill="rgba(221,243,232,0.35)"/>
+          <rect x="24" y="68" width="154" height="10" rx="5" fill="rgba(255,255,255,0.72)"/>
+          <rect x="24" y="88" width="122" height="8" rx="4" fill="rgba(255,255,255,0.38)"/>
+          <rect x="24" y="106" width="84" height="8" rx="4" fill="rgba(255,255,255,0.25)"/>
+
+          <rect x="176" y="54" width="176" height="86" rx="16" fill="#FFFFFF" fill-opacity="0.96"/>
+          <rect x="194" y="72" width="32" height="32" rx="9" fill="#DDF3E8"/>
+          <path d="M204 82h12v12h-12z" fill="none" stroke="#176B50" stroke-width="1.8" stroke-linejoin="round"/>
+          <path d="M207 88h6" stroke="#176B50" stroke-width="1.8" stroke-linecap="round"/>
+          <rect x="236" y="76" width="94" height="8" rx="4" fill="#172B24"/>
+          <rect x="236" y="92" width="66" height="6.5" rx="3.25" fill="#718078" opacity="0.55"/>
+          <rect x="194" y="114" width="140" height="8" rx="4" fill="#E5EDE8"/>
+          <rect x="194" y="114" width="96" height="8" rx="4" fill="#176B50" opacity="0.75"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Login Form Side -->
+    <div class="ss-auth-panel d-flex flex-column justify-content-center">
+      <div class="mb-4">
+        <h1 class="h2 fw-bold mb-2">Log in to StudyShare</h1>
+        <p class="ss-muted mb-0">Enter your student credentials to continue.</p>
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="ss-alert ss-alert-error mb-3" role="alert">
+          <i class="bi bi-exclamation-circle-fill"></i>
+          <div>{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+
+      <form method="post" action="{% url 'login' %}" data-ss-loading-form novalidate>
+        {% csrf_token %}
+        {% if next %}
+          <input type="hidden" name="next" value="{{ next }}">
+        {% endif %}
+
+        <div class="ss-form-group">
+          <label for="{{ form.username.id_for_label }}" class="ss-label">Username</label>
+          <div class="ss-input-icon-wrap">
+            <i class="bi bi-person" aria-hidden="true"></i>
+            <input
+              type="text"
+              name="{{ form.username.html_name }}"
+              id="{{ form.username.id_for_label }}"
+              value="{{ form.username.value|default:'' }}"
+              class="ss-control"
+              placeholder="Enter your username"
+              autocomplete="username"
+              autofocus
+              required
+            >
+          </div>
+          {% if form.username.errors %}
+            <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.username.errors }}</div>
+          {% endif %}
+        </div>
+
+        <div class="ss-form-group">
+          <label for="{{ form.password.id_for_label }}" class="ss-label">Password</label>
+          <div class="ss-password-wrap">
+            <input
+              type="password"
+              name="{{ form.password.html_name }}"
+              id="{{ form.password.id_for_label }}"
+              class="ss-control"
+              placeholder="Enter your password"
+              autocomplete="current-password"
+              required
+            >
+            <button type="button" class="ss-password-toggle" data-ss-toggle-password="{{ form.password.id_for_label }}" aria-label="Show password">
+              <i class="bi bi-eye"></i>
+            </button>
+          </div>
+          {% if form.password.errors %}
+            <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.password.errors }}</div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="ss-btn ss-btn-primary ss-btn-lg w-100 mt-2" data-loading-text="Signing in...">
+          <i class="bi bi-box-arrow-in-right"></i>
+          <span>Log in</span>
+        </button>
+      </form>
+
+      <p class="text-center ss-muted small mt-4 mb-0">
+        New to StudyShare?
+        <a href="{% url 'register' %}" class="fw-semibold">Create a student account</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

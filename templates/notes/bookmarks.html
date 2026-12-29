@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+{% block title %}Your Saved Notes — StudyShare{% endblock %}
+
+{% block content %}
+<div class="ss-container pb-4">
+  <div class="ss-page-header">
+    <div>
+      <span class="ss-eyebrow">
+        <i class="bi bi-bookmark-heart"></i>
+        Personal Collection
+      </span>
+      <h1 class="ss-page-title">Your Saved Notes</h1>
+      <p class="ss-page-subtitle">Quick access to every PDF study guide and lecture note you've bookmarked for revision.</p>
+    </div>
+    <a href="{% url 'note_list' %}" class="ss-btn ss-btn-outline">
+      <i class="bi bi-search"></i>
+      <span>Explore More Notes</span>
+    </a>
+  </div>
+
+  {% if notes %}
+    <div class="ss-results-bar">
+      <span class="ss-tabular">
+        <strong style="color: var(--ss-text);">{{ notes|length }}</strong> saved note{{ notes|length|pluralize }}
+      </span>
+    </div>
+    <div class="row g-4">
+      {% for note in notes %}
+        <div class="col-md-6 col-lg-4">
+          {% include 'includes/note_card.html' with note=note cta_label="View Details" %}
+        </div>
+      {% endfor %}
+    </div>
+  {% else %}
+    <div class="ss-empty-state">
+      <div class="ss-empty-icon">
+        <i class="bi bi-bookmark"></i>
+      </div>
+      <h3>No saved notes yet</h3>
+      <p>Bookmark helpful notes while browsing the library so you can jump back to them anytime before exams.</p>
+      <a href="{% url 'note_list' %}" class="ss-btn ss-btn-primary">
+        <i class="bi bi-compass"></i>
+        <span>Explore Notes</span>
+      </a>
+    </div>
+  {% endif %}
+</div>
+{% endblock %}

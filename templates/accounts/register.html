@@ -1,0 +1,230 @@
+{% extends 'base.html' %}
+{% block title %}Create Account — StudyShare{% endblock %}
+
+{% block content %}
+<div class="ss-container ss-auth-wrapper">
+  <div class="ss-auth-shell">
+    <!-- Decorative Brand Side -->
+    <aside class="ss-auth-aside">
+      <div>
+        <div class="d-inline-flex align-items-center gap-2 px-3 py-1 rounded-pill mb-4" style="background: rgba(255,255,255,0.14); font-size: 0.8rem; font-weight: 600;">
+          <i class="bi bi-mortarboard"></i>
+          Join the community
+        </div>
+        <h2>Build a better study library together.</h2>
+        <p>Create your free student account to upload PDF notes, save favorites, review study guides, and discuss coursework.</p>
+
+        <ul class="ss-auth-perks">
+          <li><i class="bi bi-check2"></i> Personalized student profile &amp; semester details</li>
+          <li><i class="bi bi-check2"></i> Upload PDF notes up to 10 MB</li>
+          <li><i class="bi bi-check2"></i> Join peer-to-peer academic discussions</li>
+        </ul>
+      </div>
+
+      <div class="pt-3" aria-hidden="true">
+        <svg viewBox="0 0 360 150" fill="none" xmlns="http://www.w3.org/2000/svg" class="w-100" style="max-width: 340px;">
+          <rect x="12" y="16" width="160" height="118" rx="16" fill="rgba(255,255,255,0.95)"/>
+          <circle cx="46" cy="50" r="18" fill="#DDF3E8"/>
+          <path d="M39 50l4.5 4.5L53 45" stroke="#176B50" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          <rect x="28" y="80" width="110" height="9" rx="4.5" fill="#172B24"/>
+          <rect x="28" y="98" width="88" height="7" rx="3.5" fill="#718078" opacity="0.5"/>
+          <rect x="28" y="112" width="124" height="7" rx="3.5" fill="#E5EDE8"/>
+
+          <rect x="188" y="34" width="160" height="100" rx="16" fill="rgba(255,255,255,0.12)" stroke="rgba(255,255,255,0.22)"/>
+          <rect x="206" y="54" width="54" height="18" rx="9" fill="rgba(221,243,232,0.34)"/>
+          <rect x="206" y="84" width="120" height="9" rx="4.5" fill="rgba(255,255,255,0.75)"/>
+          <rect x="206" y="102" width="94" height="7" rx="3.5" fill="rgba(255,255,255,0.38)"/>
+        </svg>
+      </div>
+    </aside>
+
+    <!-- Registration Form Side -->
+    <div class="ss-auth-panel">
+      <div class="mb-4">
+        <h1 class="h2 fw-bold mb-2">Create student account</h1>
+        <p class="ss-muted mb-0">Fill in your details below to start sharing and learning.</p>
+      </div>
+
+      {% if form.non_field_errors %}
+        <div class="ss-alert ss-alert-error mb-3" role="alert">
+          <i class="bi bi-exclamation-circle-fill"></i>
+          <div>{{ form.non_field_errors }}</div>
+        </div>
+      {% endif %}
+
+      <form method="post" data-ss-loading-form novalidate>
+        {% csrf_token %}
+
+        <div class="row g-3">
+          <div class="col-12">
+            <label for="{{ form.username.id_for_label }}" class="ss-label">Username <span style="color: var(--ss-danger-text);">*</span></label>
+            <input
+              type="text"
+              name="{{ form.username.html_name }}"
+              id="{{ form.username.id_for_label }}"
+              value="{{ form.username.value|default:'' }}"
+              class="ss-control"
+              placeholder="Choose a unique username"
+              autocomplete="username"
+              required
+            >
+            {% if form.username.errors %}
+              <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.username.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-sm-6">
+            <label for="{{ form.first_name.id_for_label }}" class="ss-label">First name</label>
+            <input
+              type="text"
+              name="{{ form.first_name.html_name }}"
+              id="{{ form.first_name.id_for_label }}"
+              value="{{ form.first_name.value|default:'' }}"
+              class="ss-control"
+              placeholder="First name"
+              autocomplete="given-name"
+            >
+            {% if form.first_name.errors %}
+              <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.first_name.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-sm-6">
+            <label for="{{ form.last_name.id_for_label }}" class="ss-label">Last name</label>
+            <input
+              type="text"
+              name="{{ form.last_name.html_name }}"
+              id="{{ form.last_name.id_for_label }}"
+              value="{{ form.last_name.value|default:'' }}"
+              class="ss-control"
+              placeholder="Last name"
+              autocomplete="family-name"
+            >
+            {% if form.last_name.errors %}
+              <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.last_name.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-12">
+            <label for="{{ form.email.id_for_label }}" class="ss-label">Email address <span style="color: var(--ss-danger-text);">*</span></label>
+            <input
+              type="email"
+              name="{{ form.email.html_name }}"
+              id="{{ form.email.id_for_label }}"
+              value="{{ form.email.value|default:'' }}"
+              class="ss-control"
+              placeholder="you@college.edu"
+              autocomplete="email"
+              required
+            >
+            {% if form.email.errors %}
+              <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.email.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-sm-7">
+            <label for="{{ form.department.id_for_label }}" class="ss-label">Department</label>
+            <input
+              type="text"
+              name="{{ form.department.html_name }}"
+              id="{{ form.department.id_for_label }}"
+              value="{{ form.department.value|default:'' }}"
+              list="ss-department-suggestions"
+              class="ss-control"
+              placeholder="e.g., Computer Science"
+            >
+            <datalist id="ss-department-suggestions">
+              <option value="Computer Science">
+              <option value="Information Technology">
+              <option value="Electronics">
+              <option value="Electrical">
+              <option value="Mechanical">
+              <option value="Civil">
+            </datalist>
+            {% if form.department.errors %}
+              <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.department.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-sm-5">
+            <label for="{{ form.semester.id_for_label }}" class="ss-label">Semester</label>
+            <input
+              type="number"
+              name="{{ form.semester.html_name }}"
+              id="{{ form.semester.id_for_label }}"
+              value="{{ form.semester.value|default:'' }}"
+              class="ss-control ss-tabular"
+              min="1"
+              max="12"
+              placeholder="1–12"
+            >
+            {% if form.semester.errors %}
+              <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.semester.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-sm-6">
+            <label for="{{ form.password1.id_for_label }}" class="ss-label">Password <span style="color: var(--ss-danger-text);">*</span></label>
+            <div class="ss-password-wrap">
+              <input
+                type="password"
+                name="{{ form.password1.html_name }}"
+                id="{{ form.password1.id_for_label }}"
+                class="ss-control"
+                placeholder="Create password"
+                autocomplete="new-password"
+                required
+              >
+              <button type="button" class="ss-password-toggle" data-ss-toggle-password="{{ form.password1.id_for_label }}" aria-label="Show password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            {% if form.password1.errors %}
+              <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.password1.errors }}</div>
+            {% endif %}
+          </div>
+
+          <div class="col-sm-6">
+            <label for="{{ form.password2.id_for_label }}" class="ss-label">Confirm password <span style="color: var(--ss-danger-text);">*</span></label>
+            <div class="ss-password-wrap">
+              <input
+                type="password"
+                name="{{ form.password2.html_name }}"
+                id="{{ form.password2.id_for_label }}"
+                class="ss-control"
+                placeholder="Repeat password"
+                autocomplete="new-password"
+                required
+              >
+              <button type="button" class="ss-password-toggle" data-ss-toggle-password="{{ form.password2.id_for_label }}" aria-label="Show password">
+                <i class="bi bi-eye"></i>
+              </button>
+            </div>
+            {% if form.password2.errors %}
+              <div class="ss-field-error"><i class="bi bi-exclamation-circle"></i>{{ form.password2.errors }}</div>
+            {% endif %}
+          </div>
+
+          {% if form.password1.help_text %}
+            <div class="col-12">
+              <div class="ss-field-help p-2 px-3 rounded-3" style="background: var(--ss-bg); border: 1px solid var(--ss-border);">
+                {{ form.password1.help_text }}
+              </div>
+            </div>
+          {% endif %}
+        </div>
+
+        <button type="submit" class="ss-btn ss-btn-primary ss-btn-lg w-100 mt-4" data-loading-text="Creating account...">
+          <i class="bi bi-person-check"></i>
+          <span>Create account</span>
+        </button>
+      </form>
+
+      <p class="text-center ss-muted small mt-4 mb-0">
+        Already have an account?
+        <a href="{% url 'login' %}" class="fw-semibold">Log in instead</a>
+      </p>
+    </div>
+  </div>
+</div>
+{% endblock %}

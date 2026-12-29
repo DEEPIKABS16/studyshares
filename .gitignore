@@ -1,0 +1,86 @@
+# ==============================================================================
+# StudyShare — Git Ignore Rules (Python / Django)
+# ==============================================================================
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg-info/
+*.egg
+dist/
+build/
+.Python
+pip-log.txt
+pip-delete-this-directory.txt
+
+# --- Virtual Environments ---
+venv/
+.venv/
+env/
+ENV/
+venv.bak/
+env.bak/
+
+# --- Environment Variables & Secrets ---
+.env
+.env.*
+!.env.example
+local_settings.py
+config/local_settings.py
+*.pem
+*.key
+
+# --- Django Databases (may contain user data) ---
+db.sqlite3
+db.sqlite3-journal
+db.sqlite3-shm
+db.sqlite3-wal
+*.sqlite
+*.sqlite3
+*.db
+
+# --- Uploaded User Media (private/student PDFs) ---
+media/
+!media/.gitkeep
+
+# --- Collected Static Files & Logs ---
+staticfiles/
+*.log
+npm-debug.log*
+
+# --- Testing & Coverage ---
+.pytest_cache/
+.coverage
+.coverage.*
+htmlcov/
+.tox/
+.nox/
+.mypy_cache/
+.ruff_cache/
+
+# --- IDE & Editor Settings ---
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# --- OS Generated Files ---
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+desktop.ini
+
+# --- Archives & Temporary Files ---
+*.zip
+*.tar.gz
+*.bak
+*.tmp
